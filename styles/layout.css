@@ -1,0 +1,118 @@
+#hotbar.mmb-expanded {
+    position: relative !important;
+    display: grid;
+    grid-template-areas: "page3 controls page5" "page2 page1 page4";
+    align-items: end;
+    justify-items: center;
+    gap: 2px !important;
+    flex: none;
+    width: max-content !important;
+    max-width: none;
+    height: max-content !important;
+    transform: translateX(var(--mmb-shift, 0px)) scale(var(--mmb-fit, 1)) !important;
+    transform-origin: center bottom;
+    transition: opacity 150ms !important;
+    overflow: visible;
+    pointer-events: none;
+}
+#hotbar.mmb-expanded[data-mmb-reversed] {
+    grid-template-areas: "page4 controls page2" "page5 page1 page3";
+}
+#hotbar.mmb-expanded[data-mmb-layout="0:5:0"] {
+    grid-template-areas: "controls" "page5" "page4" "page3" "page2" "page1";
+}
+#hotbar.mmb-expanded[data-mmb-layout="0:5:0"][data-mmb-reversed] {
+    grid-template-areas: "controls" "page1" "page2" "page3" "page4" "page5";
+}
+#hotbar.mmb-expanded[data-mmb-layout="3:2"] {
+    grid-template-areas: "page3 . controls" "page2 page5 controls" "page1 page4 controls";
+}
+#hotbar.mmb-expanded[data-mmb-layout="3:2"][data-mmb-reversed] {
+    grid-template-areas: "page3 . controls" "page4 page1 controls" "page5 page2 controls";
+}
+#hotbar.mmb-expanded::before,
+#hotbar.mmb-expanded::after { display: none; }
+
+#hotbar.mmb-expanded > #hotbar-controls-left,
+#hotbar.mmb-expanded > #hotbar-controls-right > :not([data-action="menu"], [data-action="motoToggleVisibility"], [data-action="lock"]) {
+    display: none !important;
+}
+#hotbar.mmb-expanded > menu.action-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap !important;
+    justify-content: center;
+    width: max-content !important;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform: translateY(var(--mmb-pages-offset, 0px));
+}
+#hotbar.mmb-expanded > #hotbar-controls-right {
+    grid-area: controls;
+    position: relative;
+    display: flex !important;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 3px !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    min-height: 0 !important;
+    width: max-content;
+    height: max-content;
+    border: 1px solid var(--control-border-color, var(--color-cool-3, #3d3f50));
+    border-radius: 12px !important;
+    background: var(--control-bg-color, var(--color-cool-5-90, #141522));
+    pointer-events: auto;
+    transform: translateY(var(--mmb-controls-offset, 0px));
+    z-index: 1;
+}
+#hotbar.mmb-expanded[data-mmb-layout="3:2"] > #hotbar-controls-right { flex-direction: column; }
+#hotbar.mmb-expanded > #hotbar-controls-right > button {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    flex: none;
+    width: var(--control-size, 24px);
+    height: var(--control-size, 24px);
+    margin: 0;
+    padding: 0;
+    border-radius: 7px;
+}
+#hotbar.mmb-expanded > :is(.action-bar, #hotbar-controls-right) { transition: transform 180ms ease-out; }
+
+/* Carolingian owns its saved collapse state. Override its presentation while expanded. */
+body.crlngn-ui #interface #hotbar.mmb-expanded.collapsed {
+    margin-bottom: 0 !important;
+    background: transparent !important;
+}
+body.crlngn-ui #interface #hotbar.mmb-expanded.collapsed > * { opacity: 1 !important; }
+
+#hotbar.mmb-expanded[data-mmb-visibility="hide"] {
+    --mmb-pages-offset: var(--mmb-slide);
+    --mmb-controls-offset: var(--mmb-dock);
+}
+#hotbar.mmb-expanded[data-mmb-visibility="auto-hide"]:not(:hover, :focus-visible, :has(:focus-visible)) {
+    --mmb-pages-offset: var(--mmb-slide);
+    --mmb-controls-offset: var(--mmb-slide);
+}
+#hotbar.mmb-expanded[data-mmb-visibility="hide"] > .action-bar,
+#hotbar.mmb-expanded[data-mmb-visibility="auto-hide"]:not(:hover, :focus-visible, :has(:focus-visible))
+    :is(.action-bar, #hotbar-controls-right, #hotbar-controls-right > button) { pointer-events: none !important; }
+
+#hotbar.mmb-expanded > .mmb-hover-area { display: none; }
+#hotbar.mmb-expanded[data-mmb-visibility="auto-hide"] > .mmb-hover-area {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    bottom: var(--mmb-edge, 0px);
+    height: var(--mmb-hit-height, 8px);
+    pointer-events: auto;
+}
+#hotbar.mmb-expanded[data-mmb-visibility="auto-hide"]:is(:hover, :focus-visible, :has(:focus-visible)) > .mmb-hover-area {
+    top: 0;
+    height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+    #hotbar.mmb-expanded > :is(.action-bar, #hotbar-controls-right) { transition: none; }
+}
