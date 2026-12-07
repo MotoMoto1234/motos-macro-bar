@@ -1,6 +1,6 @@
 # Moto’s Macro Bar
 
-[![Moto’s Macro Bar 2.0.0](https://img.shields.io/badge/Macro%20Bar-2.0.0-435D8C?style=for-the-badge)](https://github.com/MotoMoto1234/motos-macro-bar/releases)
+[![Moto’s Macro Bar 2.0.1](https://img.shields.io/badge/Macro%20Bar-2.0.1-435D8C?style=for-the-badge)](https://github.com/MotoMoto1234/motos-macro-bar/releases)
 [![Foundry VTT 14.371](https://img.shields.io/badge/Foundry%20VTT-14.371-287D3C?style=for-the-badge&logo=foundryvirtualtabletop&logoColor=white)](#compatibility)
 [![Carolingian UI 4.6.9 optional](https://img.shields.io/badge/Carolingian%20UI-4.6.9%20%28Optional%29-684785?style=for-the-badge)](#compatibility)
 
